@@ -1,27 +1,41 @@
-```makefile
-CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Wpedantic
+CC      := gcc
+CFLAGS  := -std=c11 -Wall -Wextra -O2
+BIN_DIR := bin
 
-BUILD_DIR = build
+DIRS    := Arrays Backtracking Benchmarks Branch_And_Bound Dynamic_Programming \
+           Graphs Greedy Linked_List Searching Sorting Stack_And_Queue \
+           String_Matching Trees
+SRCS    := $(wildcard */*.c)
 
-SOURCES := $(shell find . -type f -name "*.c" -not -path "./$(BUILD_DIR)/*")
-TARGETS := $(patsubst ./%.c,$(BUILD_DIR)/%,$(SOURCES))
+ifeq ($(OS),Windows_NT)
+	EXT := .exe
+	ifeq ($(findstring sh,$(SHELL)),)
+		MKDIR = if not exist "$(BIN_DIR)" mkdir "$(BIN_DIR)"
+		RM    = if exist "$(BIN_DIR)" rmdir /s /q "$(BIN_DIR)"
+	else
+		MKDIR = mkdir -p $(BIN_DIR)
+		RM    = rm -rf $(BIN_DIR)
+	endif
+else
+	EXT   :=
+	MKDIR = mkdir -p $(BIN_DIR)
+	RM    = rm -rf $(BIN_DIR)
+endif
 
-.PHONY: all clean rebuild list
+BINS := $(patsubst %.c,$(BIN_DIR)/%$(EXT),$(notdir $(SRCS)))
 
-all: $(TARGETS)
+vpath %.c $(DIRS)
 
-$(BUILD_DIR)/%: %.c
-	@mkdir -p "$(dir $@)"
-	@$(CC) $(CFLAGS) "$<" -o "$@"
+.PHONY: all clean list
+
+all: $(BINS)
+
+$(BIN_DIR)/%$(EXT): %.c
+	@$(MKDIR)
+	$(CC) $(CFLAGS) $< -o $@
 
 clean:
-	@rm -rf "$(BUILD_DIR)"
-
-rebuild: clean
-	@$(MAKE) all
+	$(RM)
 
 list:
-	@echo "Source files:"
-	@$(foreach src,$(SOURCES),echo "$(src)";)
-```
+	@echo $(BINS)

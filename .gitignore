@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+build/
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+
+# Debug symbols
+*.dSYM/
+*.pdb
+*.ilk
+
+# Editor and OS files
+.vscode/
+.zed/
+.DS_Store
+Thumbs.db
