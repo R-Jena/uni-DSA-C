@@ -1,21 +1,21 @@
 # DSA Using C
 
-A structured collection of **Data Structures and Algorithms implemented in C**, created for academic practice, problem-solving, and building a strong foundation in core computer science concepts.
+A structured collection of **Data Structures and Algorithms implemented in C**, covering undergraduate Data Structures and Design & Analysis of Algorithms coursework.
 
-The repository contains **20 implementations** covering fundamental searching, sorting, linear data structures, trees, and graph algorithms. Each implementation is written in standard C with a focus on readable logic, conventional naming, and practical understanding of the underlying algorithms.
+The repository contains **37 implementations** spanning fundamental searching, sorting, linear data structures, trees, graph algorithms, greedy methods, dynamic programming, backtracking, branch-and-bound, string matching, and empirical performance benchmarking. Each program is written in standard C11 with zero external dependencies and consistent `Pascal_Snake_Case` naming.
 
 ---
 
 ## Table of Contents
 
-* [Topics Covered](#topics-covered)
-* [Repository Structure](#repository-structure)
-* [Compilation and Execution](#compilation-and-execution)
-* [Complexity Reference](#complexity-reference)
-* [Requirements](#requirements)
-* [Contributing](#contributing)
-* [Author](#author)
-* [License](#license)
+- [Topics Covered](#topics-covered)
+- [Repository Structure](#repository-structure)
+- [Compilation and Execution](#compilation-and-execution)
+- [Complexity Reference](#complexity-reference)
+- [Requirements](#requirements)
+- [Contributing](#contributing)
+- [Author](#author)
+- [License](#license)
 
 ---
 
@@ -23,107 +23,204 @@ The repository contains **20 implementations** covering fundamental searching, s
 
 ### Arrays
 
-Basic operations and searching techniques using one-dimensional and two-dimensional arrays.
+Fundamental operations on one-dimensional and two-dimensional arrays.
 
 **Includes:**
 
-* 1D and 2D array operations
-* Linear search
-* Binary search
+- 1D and 2D array operations
+
+### Searching
+
+Sequential and divide-and-conquer search algorithms.
+
+**Includes:**
+
+- Linear search
+- Binary search
 
 ### Sorting
 
-Implementation of commonly used comparison and non-comparison sorting algorithms.
+Comparison-based and non-comparison sorting algorithms.
 
 **Includes:**
 
-* Bubble sort
-* Insertion sort
-* Selection sort
-* Merge sort
-* Quick sort
-* Radix sort
+- Bubble sort
+- Insertion sort
+- Selection sort
+- Merge sort
+- Quick sort
+- Radix sort
 
-### Stacks and Queues
+### Stack and Queue
 
-Implementations of fundamental linear data structures using arrays.
-
-**Includes:**
-
-* Stack operations
-* Linear queue
-* Circular queue
-
-### Linked Lists
-
-Dynamic data structures demonstrating node creation, traversal, and pointer manipulation.
+Array-based linear data structure implementations.
 
 **Includes:**
 
-* Singly linked list
-* Doubly linked list
-* Circular linked list
+- Stack operations
+- Linear queue
+- Circular queue
+
+### Linked List
+
+Dynamic pointer-based linear data structures.
+
+**Includes:**
+
+- Singly linked list
+- Doubly linked list
+- Circular linked list
 
 ### Trees
 
-Basic tree construction and traversal techniques.
+Binary tree construction and recursive traversal methods.
 
 **Includes:**
 
-* Tree data structure
-* Tree traversal
-* Inorder, preorder, and postorder traversal
+- Tree data structure
+- Tree traversal (inorder, preorder, and postorder)
 
 ### Graphs
 
-Fundamental graph representation and traversal techniques.
+Graph representation, traversal, minimum spanning tree, and single-source shortest path algorithms.
 
 **Includes:**
 
-* Adjacency matrix
-* Breadth-First Search (BFS)
-* Depth-First Search (DFS)
+- Adjacency matrix
+- Breadth-First Search (BFS)
+- Depth-First Search (DFS)
+- Prim's Minimum Spanning Tree
+- Kruskal's Minimum Spanning Tree (Disjoint Set Union)
+- Dijkstra's shortest path
+- Bellman-Ford shortest path
+
+### Greedy
+
+Optimization algorithms using locally optimal selection strategies.
+
+**Includes:**
+
+- Fractional knapsack
+- Job sequencing with deadlines
+- Huffman coding
+
+### Dynamic Programming
+
+Bottom-up tabular optimization algorithms for overlapping subproblems.
+
+**Includes:**
+
+- 0/1 knapsack
+- Optimal Binary Search Tree (OBST)
+- Matrix chain multiplication
+- Longest Common Subsequence (LCS)
+
+### Backtracking
+
+State-space search algorithms with constraint pruning.
+
+**Includes:**
+
+- N-Queens problem
+- Graph coloring problem
+
+### Branch and Bound
+
+Least-cost (LC) state-space pruning algorithms for combinatorial optimization.
+
+**Includes:**
+
+- Travelling Salesperson Problem (TSP)
+- 0/1 knapsack (LC Branch and Bound)
+
+### String Matching
+
+Hashing-based pattern search in text.
+
+**Includes:**
+
+- Rabin-Karp string matching
+
+### Benchmarks
+
+Empirical runtime and scaling comparisons across core algorithms.
+
+**Includes:**
+
+- Comparative performance analysis (Merge Sort vs Quick Sort, Linear vs Binary Search, Prim's vs Kruskal's MST)
 
 ---
 
 ## Repository Structure
 
 ```text
-DSA-Using-C/
+uni-DSA-C/
 │
-├── arrays/
-│   ├── array_operations_1d_2d.c
-│   ├── linear_search.c
-│   └── binary_search.c
+├── Arrays/
+│   └── 1D_And_2D_Array_Operations.c
 │
-├── sorting/
-│   ├── bubble_sort.c
-│   ├── insertion_sort.c
-│   ├── selection_sort.c
-│   ├── merge_sort.c
-│   ├── quick_sort.c
-│   └── radix_sort.c
+├── Backtracking/
+│   ├── Graph_Coloring.c
+│   └── N_Queens.c
 │
-├── stacks_and_queues/
-│   ├── stack_operations.c
-│   ├── linear_queue.c
-│   └── circular_queue.c
+├── Benchmarks/
+│   └── Performance_Analysis.c
 │
-├── linked_lists/
-│   ├── singly_linked_list.c
-│   ├── doubly_linked_list.c
-│   └── circular_linked_list.c
+├── Branch_And_Bound/
+│   ├── Knapsack_Branch_And_Bound.c
+│   └── Travelling_Salesperson_Problem.c
 │
-├── trees/
-│   ├── tree_data_structure.c
-│   └── tree_traversal.c
+├── Dynamic_Programming/
+│   ├── Longest_Common_Subsequence.c
+│   ├── Matrix_Chain_Multiplication.c
+│   ├── Optimal_Binary_Search_Tree.c
+│   └── Zero_One_Knapsack.c
 │
-├── graphs/
-│   ├── adjacency_matrix.c
-│   ├── bfs_graph_traversal.c
-│   └── dfs_graph_traversal.c
+├── Graphs/
+│   ├── Adjacency_Matrix.c
+│   ├── Bellman_Ford_Shortest_Path.c
+│   ├── BFS_Graph_Traversal.c
+│   ├── DFS_Graph_Traversal.c
+│   ├── Dijkstras_Shortest_Path.c
+│   ├── Kruskals_MST.c
+│   └── Prims_MST.c
+│
+├── Greedy/
+│   ├── Fractional_Knapsack.c
+│   ├── Huffman_Coding.c
+│   └── Job_Sequencing_With_Deadlines.c
+│
+├── Linked_List/
+│   ├── Circular_Linked_List.c
+│   ├── Doubly_Linked_List.c
+│   └── Singly_Linked_List.c
+│
+├── Searching/
+│   ├── Binary_Search.c
+│   └── Linear_Search.c
+│
+├── Sorting/
+│   ├── Bubble_Sort.c
+│   ├── Insertion_Sort.c
+│   ├── Merge_Sort.c
+│   ├── Quick_Sort.c
+│   ├── Radix_Sort.c
+│   └── Selection_Sort.c
+│
+├── Stack_And_Queue/
+│   ├── Circular_Queue.c
+│   ├── Linear_Queue.c
+│   └── Stack_Operations.c
+│
+├── String_Matching/
+│   └── Rabin_Karp.c
+│
+├── Trees/
+│   ├── Tree_Data_Structure.c
+│   └── Tree_Traversal.c
 │
 ├── LICENSE
+├── Makefile
 └── README.md
 ```
 
@@ -133,57 +230,67 @@ DSA-Using-C/
 
 Each program can be compiled independently with GCC or Clang.
 
-### Example
+### Example (Linux / macOS)
 
 ```bash
-cd sorting
-gcc quick_sort.c -o quick_sort
-./quick_sort
+cd Sorting
+gcc -std=c11 -Wall -Wextra Quick_Sort.c -o Quick_Sort
+./Quick_Sort
 ```
 
-On Windows PowerShell:
+### Example (Windows PowerShell)
 
 ```powershell
-cd sorting
-gcc .\quick_sort.c -o quick_sort.exe
-.\quick_sort.exe
+cd Sorting
+gcc -std=c11 -Wall -Wextra .\Quick_Sort.c -o Quick_Sort.exe
+.\Quick_Sort.exe
 ```
 
-You can replace `quick_sort.c` with any other source file in the repository.
-
-For stricter compilation and better warning detection:
+For stricter warning detection:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic quick_sort.c -o quick_sort
+gcc -std=c11 -Wall -Wextra -Wpedantic Quick_Sort.c -o Quick_Sort
 ```
 
 ---
 
 ## Complexity Reference
 
-| Algorithm      |       Best |    Average |      Worst |
-| -------------- | ---------: | ---------: | ---------: |
-| Bubble Sort    |       O(n) |      O(n²) |      O(n²) |
-| Insertion Sort |       O(n) |      O(n²) |      O(n²) |
-| Selection Sort |      O(n²) |      O(n²) |      O(n²) |
-| Merge Sort     | O(n log n) | O(n log n) | O(n log n) |
-| Quick Sort     | O(n log n) | O(n log n) |      O(n²) |
-| Radix Sort     |      O(nk) |      O(nk) |      O(nk) |
-| Linear Search  |       O(1) |       O(n) |       O(n) |
-| Binary Search  |       O(1) |   O(log n) |   O(log n) |
-| BFS            |   O(V + E) |   O(V + E) |   O(V + E) |
-| DFS            |   O(V + E) |   O(V + E) |   O(V + E) |
-
-The exact memory requirements vary by implementation and data structure.
+| Algorithm                        |       Best |    Average |      Worst |   Aux Space |
+| -------------------------------- | ---------: | ---------: | ---------: | ----------: |
+| Bubble Sort                      |       O(n) |      O(n²) |      O(n²) |        O(1) |
+| Insertion Sort                   |       O(n) |      O(n²) |      O(n²) |        O(1) |
+| Selection Sort                   |      O(n²) |      O(n²) |      O(n²) |        O(1) |
+| Merge Sort                       | O(n log n) | O(n log n) | O(n log n) |        O(n) |
+| Quick Sort                       | O(n log n) | O(n log n) |      O(n²) |    O(log n) |
+| Radix Sort                       |      O(nk) |      O(nk) |      O(nk) |    O(n + k) |
+| Linear Search                    |       O(1) |       O(n) |       O(n) |        O(1) |
+| Binary Search                    |       O(1) |   O(log n) |   O(log n) |        O(1) |
+| BFS / DFS (Adjacency Matrix)     |      O(V²) |      O(V²) |      O(V²) |        O(V) |
+| Prim's MST (Adjacency Matrix)    |      O(V²) |      O(V²) |      O(V²) |        O(V) |
+| Kruskal's MST (DSU)              | O(E log E) | O(E log E) | O(E log E) |    O(V + E) |
+| Dijkstra's Shortest Path         |      O(V²) |      O(V²) |      O(V²) |        O(V) |
+| Bellman-Ford Shortest Path       |       O(E) |      O(VE) |      O(VE) |        O(V) |
+| Fractional Knapsack              | O(n log n) | O(n log n) | O(n log n) |        O(n) |
+| Job Sequencing with Deadlines    | O(n log n) |      O(n²) |      O(n²) |        O(n) |
+| Huffman Coding                   | O(n log n) | O(n log n) | O(n log n) |        O(n) |
+| 0/1 Knapsack (DP)                |      O(nW) |      O(nW) |      O(nW) |       O(nW) |
+| Optimal Binary Search Tree       |      O(n³) |      O(n³) |      O(n³) |       O(n²) |
+| Matrix Chain Multiplication      |      O(n³) |      O(n³) |      O(n³) |       O(n²) |
+| Longest Common Subsequence (LCS) |      O(mn) |      O(mn) |      O(mn) |       O(mn) |
+| N-Queens (Backtracking)          |      O(n!) |      O(n!) |      O(n!) |        O(n) |
+| Graph Coloring (Backtracking)    |      O(mV) |     O(m^V) |     O(m^V) |        O(V) |
+| TSP (LC Branch and Bound)        |      O(n²) |     Pruned |      O(n!) |       O(n²) |
+| Rabin-Karp String Matching       |   O(n + m) |   O(n + m) |      O(nm) |        O(1) |
 
 ---
 
 ## Requirements
 
-* **C compiler:** GCC or Clang
-* **C standard:** C11 recommended
-* **Supported environments:** Windows, Linux, and macOS
-* **Shell:** PowerShell, CMD, Bash, or Zsh
+- **C compiler:** GCC or Clang
+- **C standard:** C11
+- **Supported environments:** Windows, Linux, and macOS
+- **Shell:** PowerShell, CMD, Bash, or Zsh
 
 No external libraries are required.
 
@@ -191,33 +298,15 @@ No external libraries are required.
 
 ## Contributing
 
-Contributions, corrections, optimisations, and additional DSA implementations are welcome.
+Contributions, bug fixes, optimisations, and additional algorithm implementations are welcome.
 
 For changes:
 
 ```bash
 git checkout -b feature/your-feature
 git add .
-git commit -m "feat: improve quick sort implementation"
+git commit -m "feat: improve algorithm implementation"
 git push origin feature/your-feature
 ```
 
 Then open a Pull Request with a clear description of the changes.
-
----
-
-## Author
-
-**Rudranarayan Jena**
-
-Founder & Lead Researcher, **Voxion Labs**
-
-GitHub: [liambrooks-lab](https://github.com/liambrooks-lab)
-
----
-
-## License
-
-This project is licensed under the **MIT License**.
-
-See [LICENSE](LICENSE) for the full license text.
